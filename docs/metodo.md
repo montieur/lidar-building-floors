@@ -55,6 +55,12 @@ O nível 1 é o próprio polígono. Para cada nível superior:
    ajustados a uma grade de 25 cm nesse referencial.
 4. Descartar manchas < 6 m²; marcar como `partial` os níveis que cobrem < 85% do térreo.
 
+**Perfil de campo.** Os limites acima (0,90 para copiar o nível de baixo, 0,85 para `partial`) são os padrões
+conservadores de `Params()`. No piloto, a revisão humana discordou do status parcial/completo em 76% dos níveis
+desenhados como parciais; `Params.perfil_campo()` usa 0,5 nos dois limites (um nível que cobre pelo menos metade do de
+baixo é desenhado como completo e só abaixo disso é "parcial"). Com ele, os níveis parciais do piloto caíram de 249 para
+36. Os padrões continuam os do método geral; o perfil de campo é uma calibração com julgamento humano.
+
 Exigência do campo: os polígonos devem seguir o formato do polígono já vetorizado, então todo nível é derivado dele e
 recortado por ele.
 

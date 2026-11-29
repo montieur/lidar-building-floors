@@ -17,3 +17,12 @@ class Params:
     min_upper_area: float = 6.0       # m2: manchas de pavimento superior menores que isso são descartadas
     full_cover_ratio: float = 0.9     # nível que cobre >= esta fração do nível de baixo copia o formato dele
     partial_ratio: float = 0.85       # nível superior que cobre < esta fração do térreo é marcado "parcial"
+
+    @classmethod
+    def perfil_campo(cls, **kw):
+        """Perfil ajustado ao julgamento humano do piloto de campo: um nível que cobre pelo menos metade do nível de
+        baixo é desenhado como completo (copia o formato dele), e só abaixo disso é marcado "parcial". Em 105 níveis
+        desenhados como parciais com o padrão (0,85), 80 (76%) foram julgados errados (veja docs/experimentos.md)."""
+        base = dict(full_cover_ratio=0.5, partial_ratio=0.5)
+        base.update(kw)
+        return cls(**base)

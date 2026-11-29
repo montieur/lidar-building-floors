@@ -29,7 +29,8 @@ def terrain(x, y):
 
 
 def make_scene(seed: int = 0, nx: int = 8, ny: int = 6, density: float = 12.0, rotation_deg: float = 15.0,
-               partial_prob: float = 0.35, footprint_noise: float = 0.15) -> Scene:
+               partial_prob: float = 0.35, footprint_noise: float = 0.15,
+               partial_range: tuple = (0.5, 0.85)) -> Scene:
     rng = np.random.default_rng(seed)
     lot_w, lot_d, gap_x, gap_y = 10.0, 18.0, 4.0, 8.0
     pts = {k: [] for k in ("x", "y", "z", "c")}
@@ -51,7 +52,7 @@ def make_scene(seed: int = 0, nx: int = 8, ny: int = 6, density: float = 12.0, r
             partial = n >= 2 and rng.random() < partial_prob
             region = None
             if partial:
-                frac = rng.uniform(0.5, 0.85)
+                frac = rng.uniform(*partial_range)
                 region = box(x0, y0, x0 + w, y0 + d * frac) if rng.random() < 0.5 else box(x0, y0 + d * (1 - frac), x0 + w, y0 + d)
             ground = float(terrain(x0 + w / 2, y0 + d / 2))
             m = max(int(poly.area * density), 20)

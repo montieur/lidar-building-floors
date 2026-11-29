@@ -75,8 +75,8 @@ Em 352 edificações com nível 2 avaliadas como "ok" ou "parcial errado" (132 m
 status parcial/completo desenhado está errado, em qualquer sentido": dos 105 níveis desenhados como parciais, 80 (76%)
 foram marcados; dos 247 desenhados como completos, 52 (21%). Um limiar único baixo (tratar como completo quase tudo, parcial
 só abaixo de ~50% do térreo) concorda com 78% das avaliações, contra 62,5% com o limiar atual de 85%. É uma pista (mesmas
-amostras usadas para escolher o limiar, e a leitura da marca é uma interpretação), não uma correção aplicada: os padrões
-do pacote continuam em 0,90 / 0,85.
+amostras usadas para escolher o limiar, e a leitura da marca é uma interpretação), não uma garantia: os padrões
+do pacote continuam em 0,90 / 0,85 e a pista foi aplicada como um perfil à parte, `Params.perfil_campo()` (0,5 / 0,5), com o qual os níveis parciais do piloto caíram de 249 para 36.
 
 ## Reproduzindo os experimentos
 

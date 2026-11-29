@@ -123,6 +123,35 @@ class Levels(unittest.TestCase):
         self.assertGreater(float(np.mean(ious)), 0.75)
 
 
+class PerfilCampo(unittest.TestCase):
+    def test_nivel_que_cobre_70_por_cento_vira_completo_no_perfil_de_campo(self):
+        g = Grid.from_bounds(0, 0, 20, 20, 0.5)
+        fp = box(5, 5, 15, 15)
+        ids = rasterize_footprints([fp], [1], g)
+        X, _ = g.centers()
+        nd = np.full(g.shape, np.nan)
+        nd[ids == 1] = 3.5                                   # 1 pavimento em todo o polígono
+        nd[(ids == 1) & (X < 12)] = 6.5                      # 2 pavimentos em 70% dele
+        padrao = [r for r in floor_level_polygons([fp], [1], nd, ids, g, [2]) if r["level"] == 2][0]
+        campo = [r for r in floor_level_polygons([fp], [1], nd, ids, g, [2], Params.perfil_campo()) if r["level"] == 2][0]
+        self.assertTrue(padrao["partial"])
+        self.assertLess(padrao["area_rel"], 0.85)
+        self.assertFalse(campo["partial"])
+        self.assertAlmostEqual(campo["area_rel"], 1.0, places=3)
+
+    def test_nivel_pequeno_continua_parcial_no_perfil_de_campo(self):
+        g = Grid.from_bounds(0, 0, 20, 20, 0.5)
+        fp = box(5, 5, 15, 15)
+        ids = rasterize_footprints([fp], [1], g)
+        X, _ = g.centers()
+        nd = np.full(g.shape, np.nan)
+        nd[ids == 1] = 3.5
+        nd[(ids == 1) & (X < 8)] = 6.5                       # 30% do polígono
+        campo = [r for r in floor_level_polygons([fp], [1], nd, ids, g, [2], Params.perfil_campo()) if r["level"] == 2][0]
+        self.assertTrue(campo["partial"])
+        self.assertLess(campo["area_rel"], 0.5)
+
+
 class Candidates(unittest.TestCase):
     def test_finds_buildings_missing_from_the_footprints(self):
         s, p, g, dg, dtm, ids, ras, st = run_scene(seed=3)
