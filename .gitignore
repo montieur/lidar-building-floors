@@ -1,0 +1,40 @@
+# geospatial and imagery data (never commit client data)
+*.laz
+*.las
+*.copc.laz
+*.tif
+*.tiff
+*.vrt
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.gpkg
+*.npz
+*.npy
+*.jpg
+*.jpeg
+recortes/
+panos/
+data/
+outputs/
+rotulos.csv
+deteccoes.json
+
+# python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+env_*/
+build/
+dist/
+.pytest_cache/
+
+# editors / os
+.vscode/
+.idea/
+Thumbs.db
+crops/

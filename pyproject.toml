@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lidar-building-floors"
+version = "0.1.0"
+description = "Altura e pavimentos de edificações a partir de LiDAR (MDT/MDS), polígonos e imagens de rua 360°, com um polígono por pavimento"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "shapely>=2.0",
+    "pandas>=2.0",
+    "geopandas>=0.14",
+    "laspy[lazrs]>=2.4",
+]
+
+[project.optional-dependencies]
+demo = ["matplotlib>=3.7"]
+experiments = ["torch", "torchvision", "transformers", "pillow"]
+
+[project.scripts]
+bfl = "bfl.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
