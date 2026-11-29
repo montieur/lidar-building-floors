@@ -6,7 +6,7 @@ import unittest
 import numpy as np
 from shapely.geometry import Point, box
 
-from bfl import (Grid, Params, build_dtm, building_height_stats, confidence, cross_validate_rule, floor_level_polygons,
+from bfl import (build_dsm, Grid, Params, build_dtm, building_height_stats, confidence, cross_validate_rule, floor_level_polygons,
                  floors_from_height, is_annex, ndsm_building_grid, rasterize_footprints, triage_by_agreement)
 from bfl.candidates import find_unmapped_buildings
 from bfl.evaluation import accuracy, confusion, level_iou
@@ -67,6 +67,21 @@ class Heights(unittest.TestCase):
         acc = accuracy(floors_from_height(st["h_med"].values), truth)
         self.assertGreater(acc["exact"], 0.9)
         self.assertEqual(acc["within_1"], 1.0)
+
+    def test_dsm_is_never_below_the_terrain(self):
+        s, p, g, dg, dtm, ids, ras, st = run_scene()
+        dsm = build_dsm(s.x, s.y, s.z, dg)
+        self.assertFalse(np.isnan(dsm).any())
+        self.assertGreater(float(np.mean(dsm >= dtm - 0.3)), 0.99)
+        self.assertGreater(float(np.nanmax(dsm - dtm)), 5.0)        # há telhados e árvores acima do terreno
+
+    def test_dsm_gap_filling_is_limited(self):
+        g = Grid.from_bounds(0, 0, 10, 10, 1.0)
+        x, y, z = np.array([1.5, 2.5]), np.array([5.5, 5.5]), np.array([30.0, 31.0])
+        d = build_dsm(x, y, z, g, max_gap=2.0)
+        self.assertEqual(float(d[4, 1]), 30.0)                       # a 1 célula de um ponto: preenchida
+        self.assertTrue(np.isnan(d[0, 9]))                           # longe de qualquer ponto: continua NaN
+        self.assertFalse(np.isnan(build_dsm(x, y, z, g)).any())      # sem limite: tudo preenchido
 
     def test_ndsm_has_roofs(self):
         s, p, g, dg, dtm, ids, ras, st = run_scene()

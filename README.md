@@ -35,6 +35,19 @@ flowchart LR
     E --> R
 ```
 
+## Os modelos, desenhados
+
+Cada etapa do pipeline produz um modelo; as figuras abaixo vêm de uma cena sintética
+(`python exemplos/modelos_digitais.py`) e estão explicadas em [docs/modelos.md](docs/modelos.md).
+
+![Cadeia de modelos: nuvem, MDT, MDS, nMDS, altura por polígono, pavimentos e polígono por pavimento](docs/figures/08_cadeia_de_modelos.png)
+
+| MDT, MDS e nMDS | Modelo 3D por pavimento |
+|---|---|
+| ![MDT, MDS e nMDS](docs/figures/02_mdt_mds_nmds.png) | ![Modelo 3D](docs/figures/05_modelo_3d.png) |
+
+![Corte: terreno, superfície e pavimentos](docs/figures/06_perfil_corte.png)
+
 ## O que o piloto mostrou (50 ha, ~2.500 edificações, 475 contagens humanas)
 
 * Altura mediana do telhado (LiDAR) → pavimentos: **70,5% de acerto exato e 97,9% com erro de até 1 pavimento**. Só a
@@ -86,11 +99,12 @@ pavimentos = floors_from_height(stats["h_med"])
 | Caminho | O quê |
 |---|---|
 | `src/bfl/` | o pacote: `terrain` (MDT), `heights` (MDS − MDT por polígono), `floors`, `levels` (polígono por pavimento), `triage`, `candidates` (edificações que faltam no conjunto de polígonos), `pano360` (vistas de fachada, casamento com panoramas), `synthetic`, `cli` |
-| `exemplos/demo_sintetico.py` | roda tudo numa cena sintética e desenha a figura acima |
+| `exemplos/demo_sintetico.py` | roda tudo numa cena sintética e desenha a figura do topo |
+| `exemplos/modelos_digitais.py` | desenha todos os modelos (nuvem, MDT, MDS, nMDS, ids, níveis, 3D, corte, panorama) |
 | `tests/` | testes unitários e um teste de ponta a ponta da linha de comando com LAZ/GeoPackage sintéticos |
 | `experimentos/` | os experimentos de `docs/experimentos.md` (exigem rótulos e recortes privados) |
 | `qgis/validation_panel.py` | painel de QGIS de uma tecla para validar contagens e formas, com vista 360° interativa |
-| `docs/` | método, experimentos, notas sobre os dados e figuras |
+| `docs/` | método, modelos digitais, experimentos, notas sobre os dados e figuras |
 
 ## Limites
 

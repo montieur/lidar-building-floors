@@ -14,6 +14,14 @@ storeys does each building have, and what does each storey look like in plan? Th
 pipeline, the QGIS tool used for the human validation, and an honest write-up of what worked and what did not on real
 data. No client data is included; a synthetic scene exercises the whole pipeline.
 
+## The models, drawn
+
+Every pipeline stage produces a model; `python exemplos/modelos_digitais.py` draws them all on a synthetic scene
+(point cloud, MDT/DTM, MDS/DSM, nDSM, footprint-id raster, height per footprint, per-floor polygons, 3D floor model,
+cross-section, 360° panorama projection). See [docs/modelos.md](docs/modelos.md) (Portuguese).
+
+![Chain of models](docs/figures/08_cadeia_de_modelos.png)
+
 ## Findings from the field pilot (50 ha, ~2,500 buildings, 475 human counts)
 
 * LiDAR median roof height → floors: **70.5% exact, 97.9% within one floor**. Height alone tops out near 70% because the

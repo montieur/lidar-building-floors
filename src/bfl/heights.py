@@ -54,6 +54,26 @@ def building_height_stats(x, y, z, cls, dtm, dtm_grid: Grid, id_raster, grid: Gr
     return df
 
 
+def build_dsm(x, y, z, grid: Grid, fill: bool = True, max_gap: float = None) -> np.ndarray:
+    """MDS (modelo digital de superfície): cota do ponto mais alto de *qualquer* classe em cada célula.
+
+    Células sem ponto ficam NaN, ou recebem o valor da célula mais próxima se `fill=True`. Com `max_gap` (m) só são
+    preenchidas as células a até essa distância de uma célula com ponto (fecha pequenos buracos sem esticar valores
+    por áreas sem dados); o resto continua NaN.
+    """
+    from scipy import ndimage
+    row, col = grid.to_rc(x, y)
+    ok = grid.inside(row, col)
+    out = np.full(grid.shape, -np.inf)
+    np.maximum.at(out, (row[ok], col[ok]), np.asarray(z)[ok])
+    out[np.isinf(out)] = np.nan
+    if fill and np.isnan(out).any():
+        dist, idx = ndimage.distance_transform_edt(np.isnan(out), return_indices=True)
+        filled = out[idx[0], idx[1]]
+        out = np.where(np.isnan(out) & ((dist * grid.cell <= max_gap) if max_gap is not None else True), filled, out)
+    return out
+
+
 def ndsm_building_grid(x, y, z, cls, dtm, dtm_grid: Grid, grid: Grid, building_class: int = 6) -> np.ndarray:
     """Ponto de edificação mais alto (altura acima do terreno) por célula; NaN onde não há ponto."""
     x, y, z, cls = map(np.asarray, (x, y, z, cls))

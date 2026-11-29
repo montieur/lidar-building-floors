@@ -69,6 +69,15 @@ nível superior; as outras foram polígonos que juntam duas casas (9), contorno 
 Subir o limite de "completo" só troca um erro por outro (num subconjunto anterior, um limite de 0,70 corrigiu 26 de 84
 casos marcados e estragou 20 de 142 bons), então não é um problema de limiar.
 
+### O que o "parcial errado" revelou
+
+Em 352 edificações com nível 2 avaliadas como "ok" ou "parcial errado" (132 marcadas), interpretando a marca como "o
+status parcial/completo desenhado está errado, em qualquer sentido": dos 105 níveis desenhados como parciais, 80 (76%)
+foram marcados; dos 247 desenhados como completos, 52 (21%). Um limiar único baixo (tratar como completo quase tudo, parcial
+só abaixo de ~50% do térreo) concorda com 78% das avaliações, contra 62,5% com o limiar atual de 85%. É uma pista (mesmas
+amostras usadas para escolher o limiar, e a leitura da marca é uma interpretação), não uma correção aplicada: os padrões
+do pacote continuam em 0,90 / 0,85.
+
 ## Reproduzindo os experimentos
 
 `experimentos/` tem os scripts (exigem um CSV de rótulos e recortes de fachada, veja [dados.md](dados.md)):

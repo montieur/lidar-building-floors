@@ -21,3 +21,5 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Demo sintético
         run: python exemplos/demo_sintetico.py --out /tmp/figs
+      - name: Figuras dos modelos digitais
+        run: python exemplos/modelos_digitais.py --out /tmp/figs
