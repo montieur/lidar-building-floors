@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Se usar este código, cite-o assim."
+title: "lidar-building-floors: altura e pavimentos de edificações a partir de LiDAR, polígonos e imagens 360°"
+type: software
+authors:
+  - family-names: Monteiro
+    given-names: Jordy
+repository-code: "https://github.com/montieur/lidar-building-floors"
+license: MIT
+version: 0.1.0
+date-released: "2026-11-29"
+keywords:
+  - LiDAR
+  - MDT
+  - MDS
+  - pavimentos
+  - altura de edificações
+  - cadastro territorial

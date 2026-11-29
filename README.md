@@ -1,5 +1,7 @@
 # lidar-building-floors
 
+[![testes](https://github.com/montieur/lidar-building-floors/actions/workflows/tests.yml/badge.svg)](https://github.com/montieur/lidar-building-floors/actions/workflows/tests.yml)
+
 **Altura e número de pavimentos** de edificações a partir de LiDAR (modelo de terreno MDT e de superfície MDS),
 polígonos das edificações e imagens 360° de rua, mais **um polígono por pavimento** que segue o formato de cada
 edificação.
@@ -63,8 +65,8 @@ Com dados próprios (polígonos em CRS projetado em metros + LAS/LAZ classificad
 python -m bfl run --laz area.laz --footprints edificacoes.gpkg --out resultado.gpkg [--labels contagens.csv]
 ```
 
-O `resultado.gpkg` tem as camadas `buildings` (estatísticas de altura, pavimentos, anexo, confiança) e `floors` (um
-polígono por pavimento). Uso como biblioteca:
+O `resultado.gpkg` tem as camadas `buildings` (estatísticas de altura, pavimentos, anexo, confiança), `floors` (um
+polígono por pavimento) e, quando há, `candidates` (manchas de LiDAR de edificação sem polígono, para revisão humana). Uso como biblioteca:
 
 ```python
 import numpy as np
@@ -83,7 +85,7 @@ pavimentos = floors_from_height(stats["h_med"])
 
 | Caminho | O quê |
 |---|---|
-| `src/bfl/` | o pacote: `terrain` (MDT), `heights` (MDS − MDT por polígono), `floors`, `levels` (polígono por pavimento), `triage`, `pano360` (vistas de fachada, casamento com panoramas), `synthetic`, `cli` |
+| `src/bfl/` | o pacote: `terrain` (MDT), `heights` (MDS − MDT por polígono), `floors`, `levels` (polígono por pavimento), `triage`, `candidates` (edificações que faltam no conjunto de polígonos), `pano360` (vistas de fachada, casamento com panoramas), `synthetic`, `cli` |
 | `exemplos/demo_sintetico.py` | roda tudo numa cena sintética e desenha a figura acima |
 | `tests/` | testes unitários e um teste de ponta a ponta da linha de comando com LAZ/GeoPackage sintéticos |
 | `experimentos/` | os experimentos de `docs/experimentos.md` (exigem rótulos e recortes privados) |

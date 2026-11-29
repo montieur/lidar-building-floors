@@ -1,5 +1,7 @@
 # lidar-building-floors
 
+[![tests](https://github.com/montieur/lidar-building-floors/actions/workflows/tests.yml/badge.svg)](https://github.com/montieur/lidar-building-floors/actions/workflows/tests.yml)
+
 Building **heights and floor counts** from LiDAR (terrain model MDT, surface model MDS), building footprints and
 street-level 360° imagery, plus **one polygon per floor** that follows the shape of each footprint.
 
@@ -33,7 +35,7 @@ python -m bfl run --laz area.laz --footprints buildings.gpkg --out result.gpkg [
 ```
 
 `result.gpkg` has the layers `buildings` (height stats, floors, annex flag, confidence: `alta`/`media`/`baixa`) and
-`floors` (one polygon per floor). Triage labels are `confiavel` (reliable) and `revisar` (review).
+`floors` (one polygon per floor) and, when present, `candidates` (LiDAR building patches with no footprint, for human review). Triage labels are `confiavel` (reliable) and `revisar` (review).
 
 | Path | What |
 |---|---|

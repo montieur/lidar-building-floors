@@ -6,6 +6,7 @@ import numpy as np
 from .config import Params
 from .floors import confidence, floors_from_height, is_annex
 from .grid import Grid
+from .candidates import find_unmapped_buildings
 from .heights import building_height_stats, ndsm_building_grid, rasterize_footprints
 from .io import read_laz_aoi
 from .levels import floor_level_polygons
@@ -45,9 +46,13 @@ def run(laz, footprints, out, layer=None, margin=30.0, params: Params = Params()
     ndsm = ndsm_building_grid(x, y, z, cls, dtm, dtm_grid, grid, params.building_class)
     levels = floor_level_polygons(polys, ids, ndsm, id_raster, grid, res["floors"].to_numpy(), params)
     lv = gpd.GeoDataFrame(pd.DataFrame(levels).drop(columns="geometry"), geometry=[r["geometry"] for r in levels], crs=gdf.crs)
+    cand = find_unmapped_buildings(x, y, z, cls, dtm, dtm_grid, id_raster, grid, params)
     res.to_file(out, layer="buildings", driver="GPKG")
     lv.to_file(out, layer="floors", driver="GPKG")
-    print(f"{len(res)} edificações, {len(lv)} polígonos de pavimento -> {out}")
+    if len(cand):
+        gpd.GeoDataFrame(cand.drop(columns="geometry"), geometry=list(cand["geometry"]), crs=gdf.crs).to_file(
+            out, layer="candidates", driver="GPKG")
+    print(f"{len(res)} edificações, {len(lv)} polígonos de pavimento, {len(cand)} candidatas sem polígono -> {out}")
     if labels:
         lab = pd.read_csv(labels)
         key = id_field or "building_id"
@@ -64,7 +69,7 @@ def main(argv=None):
     r.add_argument("--laz", required=True)
     r.add_argument("--footprints", required=True, help="qualquer vetor que o GeoPandas leia (CRS projetado em metros)")
     r.add_argument("--layer")
-    r.add_argument("--out", required=True, help="GeoPackage de saída (camadas: buildings, floors)")
+    r.add_argument("--out", required=True, help="GeoPackage de saída (camadas: buildings, floors, candidates)")
     r.add_argument("--labels", help="CSV opcional (id, pavimentos) para calcular o acerto")
     r.add_argument("--id-field", help="coluna dos polígonos que casa com os ids do CSV (padrão: número da linha, a partir de 1)")
     r.add_argument("--floor-height", type=float, default=Params.floor_height)

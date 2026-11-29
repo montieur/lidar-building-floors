@@ -77,7 +77,15 @@ concordam quando a do fornecedor fica 0,5 a 3,5 m acima da mediana do telhado. A
 `confiavel` e as demais `revisar`. No piloto: confiáveis = 64% das edificações com 78% de acerto exato; revisar = 36%
 com 53%. A triagem não muda nenhuma estimativa; ela diz à equipe de revisão onde olhar primeiro.
 
-## 7. Onde falha
+## 7. Edificações que faltam no conjunto de polígonos
+
+`bfl.candidates.find_unmapped_buildings` procura células com pontos de edificação (≥ 2 por célula) fora de qualquer polígono
+(com folga de 1,5 m para beirais), limpa a máscara (fechamento e abertura morfológicos), agrupa em manchas ≥ 15 m² e as
+classifica pela altura mediana, pela estabilidade da altura e pela parcela de pontos de edificação:
+`provavel`, `duvidosa` ou `ruido`. No piloto só cerca de 5 em cada 8 "prováveis" eram edificações reais, então a saída é
+só para revisão humana. No teste sintético (4 prédios escondidos do conjunto) as 4 manchas são achadas e nenhuma sobra.
+
+## 8. Onde falha
 
 * Só a altura não separa os pavimentos: as faixas de altura de telhado se sobrepõem entre as classes (percentis 10 a 90;
   1 pavimento: 2,3–6,7 m; 2: 5,2–8,5 m; 3: 6,9–11 m), o que limita o acerto exato a cerca de 70%.

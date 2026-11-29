@@ -8,6 +8,7 @@ from shapely.geometry import Point, box
 
 from bfl import (Grid, Params, build_dtm, building_height_stats, confidence, cross_validate_rule, floor_level_polygons,
                  floors_from_height, is_annex, ndsm_building_grid, rasterize_footprints, triage_by_agreement)
+from bfl.candidates import find_unmapped_buildings
 from bfl.evaluation import accuracy, confusion, level_iou
 from bfl.pano360 import equirect_to_perspective, facade_view, match_panos
 from bfl.synthetic import make_scene
@@ -105,6 +106,20 @@ class Levels(unittest.TestCase):
                 ious.append(level_iou(rec[0]["geometry"], t["top_region"]) if rec else 0.0)
         self.assertTrue(ious)
         self.assertGreater(float(np.mean(ious)), 0.75)
+
+
+class Candidates(unittest.TestCase):
+    def test_finds_buildings_missing_from_the_footprints(self):
+        s, p, g, dg, dtm, ids, ras, st = run_scene(seed=3)
+        hidden = [3, 10, 17, 25]
+        keep = [i for i in range(len(s.footprints)) if i not in hidden]
+        ras2 = rasterize_footprints([s.footprints[i] for i in keep], np.arange(1, len(keep) + 1), g)
+        df = find_unmapped_buildings(s.x, s.y, s.z, s.cls, dtm, dg, ras2, g)
+        found = sum(any(r.geometry.intersection(s.footprints[i]).area > 0.3 * s.footprints[i].area for r in df.itertuples())
+                    for i in hidden)
+        self.assertEqual(found, len(hidden))
+        self.assertTrue((df["categoria"] == "provavel").all())
+        self.assertEqual(len(find_unmapped_buildings(s.x, s.y, s.z, s.cls, dtm, dg, ras, g)), 0)   # nada falta: nenhuma candidata
 
 
 class Triage(unittest.TestCase):
